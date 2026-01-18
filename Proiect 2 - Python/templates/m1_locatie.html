@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Modifică locație</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <h3 class="text-primary">Modifică locație</h3>
+
+      <form action="{{ url_for('ui_locatii_edit_save') }}" method="post">
+
+        <input type="hidden" name="idlocatie" value="{{ locatie.idlocatie }}">
+
+        <div class="form-group">
+          <label>ID Locație</label>
+          <input type="text" class="form-control" value="{{ locatie.idlocatie }}" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="orasLocatie">Oraș</label>
+          <input type="text" class="form-control" id="orasLocatie" name="oras"
+                 value="{{ locatie.oras }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="stradaLocatie">Stradă</label>
+          <input type="text" class="form-control" id="stradaLocatie" name="strada"
+                 value="{{ locatie.strada }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="numarLocatie">Număr</label>
+          <input type="text" class="form-control" id="numarLocatie" name="numar"
+                 value="{{ locatie.numar }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Salvează modificarea
+        </button>
+      </form>
+
+      <br>
+
+      <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_locatii_list') }}">
+        Locații
+      </a>
+
+      <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+        Home
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

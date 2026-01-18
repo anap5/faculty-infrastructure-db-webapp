@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Ștergere Facultate</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <p class="text-center">
+        Ștergerea a fost realizată cu succes
+      </p>
+
+      <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_facultati_list') }}">
+        Facultăți
+      </a>
+
+      <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+        Home
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

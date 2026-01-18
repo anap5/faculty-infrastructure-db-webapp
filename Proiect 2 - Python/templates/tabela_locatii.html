@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Tabela Locații</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <h3 class="text-primary">Tabela Locații</h3>
+
+      <p>Utilizatorul are dreptul de a adăuga, șterge și modifica orice rând din tabel.</p>
+
+      <form action="{{ url_for('ui_locatii_delete') }}" method="post">
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Mark</th>
+              <th>IdLocație</th>
+              <th>Oraș</th>
+              <th>Stradă</th>
+              <th>Număr</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for r in locatii %}
+            <tr>
+              <td>
+                <input type="checkbox" name="primarykey" value="{{ r.idlocatie }}">
+              </td>
+              <td>{{ r.idlocatie }}</td>
+              <td>{{ r.oras }}</td>
+              <td>{{ r.strada }}</td>
+              <td>{{ r.numar }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-block btn-outline-primary">
+          Șterge
+        </button>
+
+        <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_locatii_new_form') }}">
+          Adaugă
+        </a>
+
+        <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_locatii_edit_pick') }}">
+          Modifică
+        </a>
+
+        <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+          Home
+        </a>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

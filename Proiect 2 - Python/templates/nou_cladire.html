@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Adaugă clădire</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <h3 class="text-primary">Adaugă clădire</h3>
+
+      <form role="form" action="{{ url_for('ui_cladiri_new_post') }}" method="post"> <!-- cand apas adauga browserul trimite request-ul catre ruta Flask numita ui_cladire_new_post -->
+
+        <!-- primul camp: se selecteaza (obligatoriu) o facultate -->
+        <div class="form-group">
+          <label for="selectFacultate">Facultate</label> 
+          <select class="form-control" id="selectFacultate" name="idfacultate" required>  <!-- in Flask: requeste.form.get('idfacultate') -->
+            {% for f in facultati %}
+              <option value="{{ f.idfacultate }}"> <!-- partea care se trimite efectiv la server (ID-ul) -->
+                {{ f.idfacultate }}, {{ f.nume }} ({{ f.universitate }})  <!-- partea pe care o vede utilizatorul -->
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- al doilea camp: se selecteaza (obligatoriu) o locatie -->
+        <div class="form-group">
+          <label for="selectLocatie">Locație</label>
+          <select class="form-control" id="selectLocatie" name="idlocatie" required>
+            {% for l in locatii %}
+              <option value="{{ l.idlocatie }}">
+                {{ l.idlocatie }}, {{ l.oras }}, {{ l.strada }} {{ l.numar }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- al treilea camp: introducere (obligatoriu) un nume pentru cladire -->
+        <div class="form-group">
+          <label for="numeCladire">Nume clădire</label>
+          <input type="text" class="form-control" id="numeCladire" name="nume" required>
+        </div>
+
+        <!-- buton pt submit -->
+        <button type="submit" class="btn btn-primary">
+          Adaugă
+        </button>
+
+      </form>
+
+      <br>
+
+      <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_cladiri_list') }}">
+        Clădiri
+      </a>
+
+      <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+        Home
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

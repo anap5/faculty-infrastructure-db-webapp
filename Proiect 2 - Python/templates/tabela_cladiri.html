@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Tabela Clădiri</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <h3 class="text-primary">Tabela Clădiri</h3>
+
+      <p>Utilizatorul are dreptul de a adăuga, șterge și modifica orice rând din tabel.</p>
+
+      <form action="{{ url_for('ui_cladiri_delete') }}" method="post"> <!-- cand se spasa butonul de stergere browserul trimite o cerere POST la ruta Flask -->
+      <!-- este trimis tot ce are name="..." in interiorul formularului -->
+
+        <table class="table">
+          <thead> <!-- capul tabelului -->
+            <tr>
+              <th>Mark</th> <!-- coloana pt bife -->
+              <th>IdClădire</th>
+              <th>Nume clădire</th>
+
+              <th>IdFacultate</th>
+              <th>Nume facultate</th>
+              <th>Universitate</th>
+
+              <th>IdLocație</th>
+              <th>Oraș</th>
+              <th>Stradă</th>
+              <th>Număr</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for r in cladiri %}
+            <!-- cladiri este o lista trimisa de Flask in render_template 
+            pentru fiecare element din lista se creeaza un rand in tabel -->
+            <tr>
+              <td>
+                <input type="checkbox" name="primarykey" value="{{ r.idcladire }}">
+              </td>
+
+              <td>{{ r.idcladire }}</td>
+              <td>{{ r.nume_cladire }}</td>
+
+              <td>{{ r.idfacultate }}</td>
+              <td>{{ r.nume_facultate }}</td>
+              <td>{{ r.universitate }}</td>
+
+              <td>{{ r.idlocatie }}</td>
+              <td>{{ r.oras }}</td>
+              <td>{{ r.strada }}</td>
+              <td>{{ r.numar }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <!-- butoane -->
+        <button type="submit" class="btn btn-block btn-outline-primary">
+          Șterge
+        </button>
+
+        <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_cladiri_new_form') }}">
+          Adaugă
+        </a>
+
+        <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_cladiri_edit_pick') }}">
+          Modifică
+        </a>
+
+        <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+          Home
+        </a>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

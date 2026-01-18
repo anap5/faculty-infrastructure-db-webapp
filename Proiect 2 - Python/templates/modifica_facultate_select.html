@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Modifică Facultate</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <h3 class="text-primary">Tabela Facultăți</h3>
+
+      <p>Selectați rândul pe care vreți să-l modificați:</p>
+
+      <form action="{{ url_for('ui_facultati_edit_form') }}" method="post">
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Mark</th>
+              <th>IdFacultate</th>
+              <th>Nume</th>
+              <th>Universitate</th>
+              <th>Telefon</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for r in facultati %}
+            <tr>
+              <td>
+                <input type="checkbox" name="primarykey" value="{{ r.idfacultate }}">
+              </td>
+              <td>{{ r.idfacultate }}</td>
+              <td>{{ r.nume }}</td>
+              <td>{{ r.universitate }}</td>
+              <td>{{ r.telefon }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-block btn-outline-primary mb-2">
+          Modificare
+        </button>
+      </form>
+
+      <a class="btn btn-block btn-outline-primary mb-2" href="{{ url_for('ui_facultati_list') }}">
+        Facultăți
+      </a>
+
+      <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+        Home
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

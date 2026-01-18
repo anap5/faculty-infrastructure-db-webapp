@@ -1,0 +1,66 @@
+<!DOCTYPE html> <!-- folosim standardul HTML5 -->
+<html lang="ro"> <!-- folosim limba romana -->
+  <head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- scalare pagina -->
+
+    <title>Sistem evidență infrastructură</title>
+
+    <meta name="description" content="Interfață web (Flask)">
+    <meta name="author" content="Ana">
+
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  </head>
+
+  <body>
+    <div class="container-fluid"> <!-- pagina full width cu padding -->
+      <div class="row"> <!-- rand -->
+        <div class="col-md-12"> <!-- coloana care ocupa toata latimea ecranului -->
+          <h3 class="text-primary">  <!-- h3 = marimea headingului, text-primary = culoarea principală din tema Bpptstrap -->
+            Sistem de Evidență a Infrastructurii Facultăților din România
+          </h3>
+
+          <p> <!-- paragraf semantic-->
+            Această bază de date a fost dezvoltată cu scopul de a creea o evidență a infrastructurii imobiliare aferente facultăților din România.
+            Arhitectura sistemului a pornit de la următoarele premize:
+          </p>
+
+          <!-- blocuri separate, fiecare pe rand nou -->
+          <div>1. O facultate poate avea mai multe clădiri (relație 1:M)</div>
+          <div>2. La o locație pot fi mai multe clădiri (relație 1:N)</div>
+          <div>3. Implicit, o facultate poate exista la mai multe locații și o locație poate găzdui mai multe facultăți (relație M:N)</div>
+
+          <div>
+            Deși anumite imobile sunt partajate de multiple instituții, repartizarea spațiilor (săli sau etaje) este strict delimitată.
+            Prin urmare, metodologia adoptată tratează aceste situații ca entități funcționale distincte, alocate aceleiași adrese administrative.
+          </div>
+
+          <br> <!-- spatiu vertical -->
+
+          <!-- butoanele de navigare -->
+          <a class="btn btn-block btn-md btn-outline-primary"  
+             href="{{ url_for('ui_facultati_list') }}">
+            Facultăți
+          </a>
+
+          <a class="btn btn-block btn-md btn-outline-primary"
+             href="{{ url_for('ui_locatii_list') }}">
+            Locații
+          </a>
+
+          <a class="btn btn-block btn-outline-primary"
+             href="{{ url_for('ui_cladiri_list') }}">
+            Clădiri
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ordinea corecta: 1. jquery 2. bootstrap.js 3. scripts.js -->
+    <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+  </body>
+</html>

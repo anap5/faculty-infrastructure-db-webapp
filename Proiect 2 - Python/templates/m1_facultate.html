@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Modifică Facultate</title>
+
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+
+      <h3 class="text-primary">Modifică Facultate</h3>
+
+      <form action="{{ url_for('ui_facultati_edit_save') }}" method="post">
+
+        <input type="hidden" name="idfacultate" value="{{ facultate.idfacultate }}">
+
+        <div class="form-group">
+          <label>ID Facultate</label>
+          <input type="text" class="form-control" value="{{ facultate.idfacultate }}" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="numeFacultate">Nume</label>
+          <input type="text" class="form-control" id="numeFacultate" name="nume"
+                 value="{{ facultate.nume }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="universitateFacultate">Universitate</label>
+          <input type="text" class="form-control" id="universitateFacultate" name="universitate"
+                 value="{{ facultate.universitate }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telefonFacultate">Telefon</label>
+          <input type="text" class="form-control" id="telefonFacultate" name="telefon"
+                 value="{{ facultate.telefon }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Salvează modificarea
+        </button>
+
+      </form>
+
+      <br>
+
+      <a class="btn btn-block btn-outline-primary" href="{{ url_for('ui_facultati_list') }}">
+        Facultăți
+      </a>
+
+      <a class="btn btn-block btn-outline-secondary" href="{{ url_for('index') }}">
+        Home
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>
